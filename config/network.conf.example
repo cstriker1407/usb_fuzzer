@@ -1,0 +1,30 @@
+# USB Fuzzer 开机联网配置模板 / boot networking config TEMPLATE
+#
+# ⚠ 这是提交进仓库的模板，**不要在这里填真实 Wi-Fi 密码**。
+# 真实凭据放在以下任一处（都不会进仓库）：
+#   - Pi 上的 /etc/usbfuzzer/network.conf（provision.sh 会从本模板复制一份，之后手改它）
+#   - 或仓库根的 config/network.conf（已被 .gitignore 忽略；provision.sh 优先用它）
+#
+# shell 语法，被 scripts/usbfuzzer-net.sh 用 `source` 读取。逻辑：开机后若 KNOWN_WIFIS
+# 里某个 Wi-Fi 在范围内就连它；SCAN_TIMEOUT 秒内都没找到，就开回退热点。全部可配。
+
+# 要自动加入的已知 Wi-Fi，按优先级排列。每项格式 "SSID:密码"，可加任意多条。
+KNOWN_WIFIS=(
+  "MyWiFi:change-me"
+  "MyLabWiFi:change-me-too"
+)
+
+# 开机后等待已知 Wi-Fi 出现的秒数；超时则回退热点。
+SCAN_TIMEOUT=5
+
+# 回退热点。热点名 = <AP_NAME_PREFIX>_<MAC 后 AP_MAC_BYTES 字节>，便于区分设备，
+# 例如 MAC 尾部 b4:c1 → usb_fuzzer_b4c1。
+AP_NAME_PREFIX="usb_fuzzer"
+AP_PASSWORD="12345678"
+AP_MAC_BYTES=2
+
+# Wi-Fi 网卡名（树莓派通常是 wlan0）。
+WIFI_IFACE="wlan0"
+
+# 内部使用的 NetworkManager 连接名（一般不用改）。
+AP_CON_NAME="usbfuzzer-ap"

@@ -1,0 +1,22 @@
+[project]
+name = "usb-fuzzer"
+version = "0.1.0"
+description = "Web-controlled USB fuzzing and device-emulation appliance for Raspberry Pi Zero 2 W"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+
+# The core package (models, session manager, engines, logger) depends only on
+# the Python standard library so it runs and unit-tests on any host.
+# The web layer adds the dependencies below; install them on the Pi / dev host.
+dependencies = [
+    "fastapi>=0.110",
+    "uvicorn[standard]>=0.29",
+]
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+include = ["usb_fuzzer*"]

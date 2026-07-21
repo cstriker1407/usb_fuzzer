@@ -1,0 +1,21 @@
+[Unit]
+Description=USB Fuzzer web UI (FastAPI)
+After=usbd.service
+Wants=usbd.service
+
+[Service]
+Type=simple
+# v0.1 runs as root for simplicity. Intended hardening (later version): run as a
+# dedicated unprivileged user with group access to the usbd IPC socket, so a web
+# compromise cannot reach the UDC directly. See DESIGN.md "privilege separation".
+User=root
+WorkingDirectory=/opt/usbfuzzer
+Environment=PYTHONPATH=/opt/usbfuzzer
+Environment=USBFUZZER_STATE_DIR=/var/lib/usbfuzzer
+ExecStart=/usr/bin/python3 -m uvicorn usb_fuzzer.web.app:app --host 0.0.0.0 --port 10001
+Restart=on-failure
+RestartSec=2
+TimeoutStopSec=15
+
+[Install]
+WantedBy=multi-user.target

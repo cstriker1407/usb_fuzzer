@@ -1,0 +1,20 @@
+[Unit]
+Description=usbd - USB fuzzing daemon (owns the UDC)
+Documentation=https://github.com/pwliu/usb-fuzzer
+After=network.target
+
+[Service]
+Type=simple
+# Must be root: raw-gadget / configfs and the UDC require it.
+User=root
+WorkingDirectory=/opt/usbfuzzer
+Environment=PYTHONPATH=/opt/usbfuzzer
+Environment=USBFUZZER_STATE_DIR=/var/lib/usbfuzzer
+# Default IPC on Linux is unix:/run/usbfuzzer/usbd.sock (created by usbd).
+ExecStart=/usr/bin/python3 -m usb_fuzzer.usbd.daemon --log-level INFO
+Restart=on-failure
+RestartSec=2
+TimeoutStopSec=15
+
+[Install]
+WantedBy=multi-user.target

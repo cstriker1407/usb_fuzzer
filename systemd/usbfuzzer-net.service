@@ -1,0 +1,17 @@
+[Unit]
+Description=USB Fuzzer boot networking (join known Wi-Fi or start fallback AP)
+Documentation=https://github.com/  # (project repo)
+Wants=NetworkManager.service
+After=NetworkManager.service
+# The web/usbd services bind 0.0.0.0 and do not depend on this — they stay
+# reachable whichever network mode this brings up.
+
+[Service]
+Type=oneshot
+ExecStart=/opt/usbfuzzer/scripts/usbfuzzer-net.sh
+RemainAfterExit=yes
+# Networking (scan + connect / hotspot) can take a little while.
+TimeoutStartSec=60
+
+[Install]
+WantedBy=multi-user.target
